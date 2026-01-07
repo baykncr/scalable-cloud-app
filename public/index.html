@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scalable Cloud App Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #020617;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .card {
+      background: #020617;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+    .label {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .value {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #0ea5e9;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  🚀 Bayu Kuncoro Dashboard
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <div class="label">Server Status</div>
+    <div class="value" id="status">Loading...</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Hostname (Instance ID)</div>
+    <div class="value" id="hostname">-</div>
+  </div>
+
+  <div class="card">
+    <div class="label">CPU Cores</div>
+    <div class="value" id="cpu">-</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Total Requests Handled</div>
+    <div class="value" id="requests">-</div>
+  </div>
+
+  <button onclick="loadData()">🔄 Refresh Data</button>
+
+</div>
+
+<script>
+async function loadData() {
+  const res = await fetch("/");
+  const data = await res.json();
+
+  document.getElementById("status").innerText = data.status;
+  document.getElementById("hostname").innerText = data.hostname;
+  document.getElementById("cpu").innerText = data.cpuCores;
+  document.getElementById("requests").innerText = data.totalRequestsHandled;
+}
+
+loadData();
+</script>
+
+</body>
+</html>
